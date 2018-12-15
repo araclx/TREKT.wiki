@@ -39,23 +39,23 @@ The message has topic `auth`. Client message provides accounts credentials to re
 
 Request:
 
-[
-  {
-    "topic": "auth",
-    "data": {
-      "login": "guest",
-      "password": "Qwerty123"
-    }
-  }
-]
+    [
+      {
+        "topic": "auth",
+        "data": {
+          "login": "guest",
+          "password": "Qwerty123"
+        }
+      }
+    ]
 
 Response:
 
-[
-  {
-    "topic": "auth",
-    "data": {
-      "success": true
-    }
-  }
-] 
+    [
+      {
+        "topic": "auth",
+        "data": {
+          "success": true
+        }
+      }
+    ] 
