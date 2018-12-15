@@ -21,7 +21,7 @@ The message has topic `auth`. Client message provides accounts credentials to re
     {
       "topic": "auth",
       "data": {
-        "login": `string with user login`,
+        "login": string with user login,
         "password": string with user password
       }
     }
