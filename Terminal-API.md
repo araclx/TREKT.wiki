@@ -30,9 +30,7 @@ The message has topic `auth`. Client message provides accounts credentials to re
 
     {
       "topic": "auth",
-      "data": {
-        "success": true, if the connection is authenticated, or false if not
-      }
+      "data": true, if the connection is authenticated, or false if not
     }
 
 # Example
@@ -54,8 +52,6 @@ Response:
     [
       {
         "topic": "auth",
-        "data": {
-          "success": true
-        }
+        "data": true
       }
     ] 
