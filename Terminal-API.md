@@ -46,6 +46,8 @@ To access the security list to receive market data, or to trade, the client has 
 
 ### Response
 
+Exchanges:
+
     {
       "topic": "exchangeList",
       "data": {
@@ -54,7 +56,9 @@ To access the security list to receive market data, or to trade, the client has 
         }
       }
     }
-   
+
+Securities:
+
     {
       "topic": "securityList",
       "data": {
@@ -73,6 +77,8 @@ To access the security list to receive market data, or to trade, the client has 
 
 #### Example
 
+Exchanges:
+
     {
       "topic": "exchangeList",
       "data": {
@@ -81,6 +87,8 @@ To access the security list to receive market data, or to trade, the client has 
         }
       }
     }
+
+Securities:
 
     {
       "topic": "securityList",
