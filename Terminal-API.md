@@ -33,6 +33,71 @@ The message has topic `auth`. Client message provides accounts credentials to re
       "data": true, if the connection is authenticated, or false if not
     }
 
+## Security list 
+
+To access the security list to receive market data, or to trade, the client has to send a request for security list. Service will respond with actual security list and will send update each time when the list will be changed.
+
+### Request
+
+    {
+      "topic": "securityList",
+      "data": null
+    }
+
+### Response
+
+    {
+      "topic": "exchangeList",
+      "data": {
+        unique exchange ID, string: {
+          "name": string with official non-localized exchange name
+        }
+      }
+    }
+   
+    {
+      "topic": "securityList",
+      "data": {
+        unique exchange ID, string: {
+          unique security ID for given exchange, string: {
+            "isActive": true, if the security is active, or false otherwise,
+            "type": "currencyPair",
+            "name": string verbose security name,
+            "baseCurrency": string with base currency (existent only if type is "currencyPair"),
+            "quoteCurrency": string with quote currency (existent only if type is "currencyPair")
+          },
+          unique security ID for given exchange, string: null if security is removed from the exchange
+        }
+      }
+    }
+
+#### Example
+
+    {
+      "topic": "exchangeList",
+      "data": {
+        "binance": {
+          "name": "Binance"
+        }
+      }
+    }
+
+    {
+      "topic": "securityList",
+      "data": {
+        "binance": {
+          "btc_eur": {
+            "isActive": true,
+            "type": "currencyPair",
+            "name": "BTC/EUR",
+            "baseCurrency": "BTC",
+            "quoteCurrency": "EUR"
+          },
+          "btc_usd": null
+        }
+      }
+    }
+
 # Example
 
 Request:
