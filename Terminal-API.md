@@ -35,7 +35,7 @@ The message has topic `auth`. Client message provides accounts credentials to re
 
 ## Error
 
-Service will send a message with error to notify clients about an abstract error. The connection will be closed by service after any such message.
+Service sends a message with error to notify clients about an abstract error.
 
     {
       "topic": "error",
@@ -44,7 +44,7 @@ Service will send a message with error to notify clients about an abstract error
 
 ## Security list 
 
-To access the security list to receive market data, or to trade, the client has to send a request for security list. Service will respond with actual security list and will send update each time when the list will be changed.
+To access the security list to receive market data, or to trade, the client has to send a request for security list. Service responds with actual security list and sends an update each time when the list is changed.
 
 ### Request
 
@@ -61,7 +61,7 @@ Exchanges:
       "topic": "exchangeList",
       "data": {
         unique exchange ID, string: {
-          "name": string with official non-localized exchange name
+          "name": string with an official non-localized name of the exchange
         }
       }
     }
@@ -72,68 +72,43 @@ Securities:
       "topic": "securityList",
       "data": {
         unique exchange ID, string: {
-          unique security ID for given exchange, string: {
-            "isActive": true, if the security is active, or false otherwise,
+          string with unique security ID for a given exchange: {
+            "isActive": true, if the security is active or false otherwise,
             "type": "currencyPair",
-            "name": string verbose security name,
+            "name": string with a verbose security name,
             "baseCurrency": string with base currency (existent only if type is "currencyPair"),
             "quoteCurrency": string with quote currency (existent only if type is "currencyPair")
           },
-          unique security ID for given exchange, string: null if security is removed from the exchange
+          string with unique security ID for a given exchange: null if security is removed from the exchange
         }
       }
     }
 
 #### Example
 
-Exchanges:
-
-    {
-      "topic": "exchangeList",
-      "data": {
-        "binance": {
-          "name": "Binance"
-        }
-      }
-    }
-
-Securities:
-
-    {
-      "topic": "securityList",
-      "data": {
-        "binance": {
-          "btc_eur": {
-            "isActive": true,
-            "type": "currencyPair",
-            "name": "BTC/EUR",
-            "baseCurrency": "BTC",
-            "quoteCurrency": "EUR"
-          },
-          "btc_usd": null
-        }
-      }
-    }
-
-# Example
-
-Request:
-
     [
       {
-        "topic": "auth",
+        "topic": "exchangeList",
         "data": {
-          "login": "guest",
-          "password": "Qwerty123"
+          "binance": {
+            "name": "Binance"
+          }
+        }
+      },
+      {
+        "topic": "securityList",
+        "data": {
+          "binance": {
+            "btc_eur": {
+              "isActive": true,
+              "type": "currencyPair",
+              "name": "BTC/EUR",
+              "baseCurrency": "BTC",
+              "quoteCurrency": "EUR"
+            },
+            "btc_usd": null
+          }
         }
       }
-    ]
+   ]
 
-Response:
-
-    [
-      {
-        "topic": "auth",
-        "data": true
-      }
-    ] 
