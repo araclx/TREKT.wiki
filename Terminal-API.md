@@ -33,6 +33,15 @@ The message has topic `auth`. Client message provides accounts credentials to re
       "data": true, if the connection is authenticated, or false if not
     }
 
+## Error
+
+Service will send a message with error to notify clients about an abstract error. The connection will be closed by service after any such message.
+
+    {
+      "topic": "error",
+      "data": string with error description
+    }
+
 ## Security list 
 
 To access the security list to receive market data, or to trade, the client has to send a request for security list. Service will respond with actual security list and will send update each time when the list will be changed.
