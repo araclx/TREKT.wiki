@@ -1,3 +1,14 @@
+##### Table of Contents  
+[General](#general)  
+[Messages](#messages)  
+[Messages / Authorization](#messages.authorization)  
+[Messages / Error](#messages.error)  
+[Messages / Securities](#messages.securities)  
+
+
+
+<a name="general"/>
+
 # General
 
 API uses a WebSocket connection to communicate by messages in JSON-format. Each server message is an array with one or more messages. A client can send only one message in one frame. A message has the next format:
@@ -11,7 +22,12 @@ API uses a WebSocket connection to communicate by messages in JSON-format. Each 
 The first message from a newly connected client to the service must be a message with the authorization request. Any other messages may be sent only after successful authorization. If the service will receive any message before - the client connection will be terminated.
 
 
+
+<a name="messages"/>
+
 # Messages
+
+<a name="messages.authorization"/>
 
 ## Authorization 
 
@@ -32,6 +48,8 @@ The message has topic `auth`. Client message provides accounts credentials to re
       "auth": true, if the connection is authenticated, or false if not
     }
 
+<a name="messages.error"/>
+
 ## Error
 
 Service sends a message with error to notify clients about an abstract error. The message has topic `error`.
@@ -40,7 +58,9 @@ Service sends a message with error to notify clients about an abstract error. Th
       "error": string with error description
     }
 
-## Security list 
+<a name="messages.securities"/>
+
+## Securities 
 
 To access a security list to receive market data, or to trade, the client has to send a request for security list. Service responds with the actual security list in topic `securities` and sends an update in the same topic each time when the list is changed. Before each new exchange in the security list, the service sends an exchange list with new exchanges in a topic `exchanges` with exchanges description.
 
