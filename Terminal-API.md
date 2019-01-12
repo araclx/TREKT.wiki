@@ -1,14 +1,15 @@
 # General
-API uses a WebSocket connection to communicate by messages in JSON-format. Each message is an array with one or more messages, where each message has the next format:
+
+API uses a WebSocket connection to communicate by messages in JSON-format. Each server message is an array with one or more messages. A client can send only one message in one frame. A message has the next format:
 
     {
-      "topic": string with the message topic
-      "data": message data, format depends on message topic
+      string with the message topic: message data, format depends on message topic
     }
 
 ## Workflow
 
 The first message from a newly connected client to the service must be a message with the authorization request. Any other messages may be sent only after successful authorization. If the service will receive any message before - the client connection will be terminated.
+
 
 # Messages
 
@@ -19,8 +20,7 @@ The message has topic `auth`. Client message provides accounts credentials to re
 ### Request
 
     {
-      "topic": "auth",
-      "data": {
+      "auth": {
         "login": string with user login,
         "password": string with user password
       }
@@ -29,28 +29,25 @@ The message has topic `auth`. Client message provides accounts credentials to re
 ### Response
 
     {
-      "topic": "auth",
-      "data": true, if the connection is authenticated, or false if not
+      "auth": true, if the connection is authenticated, or false if not
     }
 
 ## Error
 
-Service sends a message with error to notify clients about an abstract error.
+Service sends a message with error to notify clients about an abstract error. The message has topic `error`.
 
     {
-      "topic": "error",
-      "data": string with error description
+      "error": string with error description
     }
 
 ## Security list 
 
-To access the security list to receive market data, or to trade, the client has to send a request for security list. Service responds with actual security list and sends an update each time when the list is changed.
+To access a security list to receive market data, or to trade, the client has to send a request for security list. Service responds with the actual security list in topic `securities` and sends an update in the same topic each time when the list is changed. Before each new exchange in the security list, the service sends an exchange list with new exchanges in a topic `exchanges` with exchanges description.
 
 ### Request
 
     {
-      "topic": "securityList",
-      "data": null
+      "securities": {}
     }
 
 ### Response
@@ -58,8 +55,7 @@ To access the security list to receive market data, or to trade, the client has 
 Exchanges:
 
     {
-      "topic": "exchangeList",
-      "data": {
+      "exchanges": {
         unique exchange ID, string: {
           "name": string with an official non-localized name of the exchange
         }
@@ -69,8 +65,7 @@ Exchanges:
 Securities:
 
     {
-      "topic": "securityList",
-      "data": {
+      "securities": {
         unique exchange ID, string: {
           string with unique security ID for a given exchange: {
             "isActive": true, if the security is active or false otherwise,
@@ -88,16 +83,14 @@ Securities:
 
     [
       {
-        "topic": "exchangeList",
-        "data": {
+        "exchanges": {
           "binance": {
             "name": "Binance"
           }
         }
       },
       {
-        "topic": "securityList",
-        "data": {
+        "securities": {
           "binance": {
             "btc_eur": {
               "isActive": true,
