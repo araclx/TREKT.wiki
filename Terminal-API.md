@@ -14,12 +14,12 @@
 API uses a WebSocket connection to communicate by messages in JSON-format. Each server message is an array with one or more messages. A client can send only one message in one frame. A message has the next format:
 
     {
-      string with the message topic: message data, format depends on message topic
+      string with the message topic: message data, the format depends on message topic
     }
 
 ## Workflow
 
-The first message from a newly connected client to the service must be a message with the authorization request. Any other messages may be sent only after successful authorization. If the service will receive any message before - the client connection will be terminated.
+The first message from a newly connected client to the service must be a message with the authorization request. Any other messages may be sent only after successful authorization. If the service receives any message before - the client connection will be terminated.
 
 
 
@@ -31,7 +31,7 @@ The first message from a newly connected client to the service must be a message
 
 ## Authorization 
 
-The message has topic `auth`. Client message provides accounts credentials to requests the authorization process for the connection. The service message reports about authorization status. If the authorization process will be failed for any reason - service will close client connection.
+The message has the topic `auth`. Client message provides accounts credentials to requests the authorization process for the connection. The service message reports about authorization status. If the authorization process fails for any reason - service will close the client connection.
 
 ### Request
 
@@ -52,7 +52,7 @@ The message has topic `auth`. Client message provides accounts credentials to re
 
 ## Error
 
-Service sends a message with error to notify clients about an abstract error. The message has topic `error`.
+Service sends a message with error to notify clients about an abstract error. The message has the topic `error`.
 
     {
       "error": string with error description
@@ -62,7 +62,7 @@ Service sends a message with error to notify clients about an abstract error. Th
 
 ## Securities 
 
-To access a security list to receive market data, or to trade, the client has to send a request for security list. Service responds with the actual security list in topic `securities` and sends an update in the same topic each time when the list is changed. Before each new exchange in the security list, the service sends an exchange list with new exchanges in a topic `exchanges` with exchanges description.
+To access a security list to receive market data, or to trade, the client has to send a request for a security list. Service responds with the actual security list in topic `securities` and sends an update in the same topic each time when the list is changed. Before each new exchange in the security list, the service sends an exchange list with new exchanges in the topic `exchanges` with exchanges description.
 
 ### Request
 
