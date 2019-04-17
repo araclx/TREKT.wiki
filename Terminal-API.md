@@ -91,8 +91,8 @@ Securities:
             "isActive": true, if the security is active or false otherwise,
             "type": "currencyPair",
             "name": string with a verbose security name,
-            "baseCurrency": string with base currency (existent only if type is "currencyPair"),
-            "quoteCurrency": string with quote currency (existent only if type is "currencyPair")
+            "base": string with base currency (existent only if type is "currencyPair"),
+            "quote": string with quote currency (existent only if type is "currencyPair")
           },
           string with unique security ID for a given exchange: null if security is removed from the exchange
         }
@@ -116,8 +116,8 @@ Securities:
               "isActive": true,
               "type": "currencyPair",
               "name": "BTC/EUR",
-              "baseCurrency": "BTC",
-              "quoteCurrency": "EUR"
+              "base": "BTC",
+              "quote": "EUR"
             },
             "btc_usd": null
           }
